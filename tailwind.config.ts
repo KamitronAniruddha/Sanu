@@ -8,10 +8,17 @@ export default {
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
+    container: {
+      center: true,
+      padding: '2rem',
+      screens: {
+        '2xl': '1400px',
+      },
+    },
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        body: ['"PT Sans"', 'sans-serif'],
+        headline: ['"Playfair Display"', 'serif'],
         code: ['monospace'],
       },
       colors: {
@@ -88,10 +95,28 @@ export default {
             height: '0',
           },
         },
+        float: {
+          '0%': { transform: 'translateY(0px)', opacity: '1' },
+          '100%': { transform: 'translateY(-100vh)', opacity: '0' },
+        },
+        pulse: {
+          '0%, 100%': { transform: 'scale(1)', textShadow: '0 0 10px hsl(var(--primary) / 0.5)' },
+          '50%': { transform: 'scale(1.05)', textShadow: '0 0 20px hsl(var(--primary) / 0.8)' },
+        },
+        tada: {
+          'from': { transform: 'scale3d(1, 1, 1)' },
+          '10%, 20%': { transform: 'scale3d(0.9, 0.9, 0.9) rotate3d(0, 0, 1, -3deg)' },
+          '30%, 50%, 70%, 90%': { transform: 'scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 3deg)' },
+          '40%, 60%, 80%': { transform: 'scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, -3deg)' },
+          'to': { transform: 'scale3d(1, 1, 1)' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'float': 'float 10s linear infinite',
+        'pulse': 'pulse 4s ease-in-out infinite',
+        'tada': 'tada 1s ease-in-out',
       },
     },
   },

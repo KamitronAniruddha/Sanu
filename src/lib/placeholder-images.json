@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "gallery-1",
+      "description": "A happy couple smiling under cherry blossoms",
+      "imageUrl": "https://images.unsplash.com/photo-1727945988054-b9ba07e71172?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjb3VwbGUlMjBzbWlsaW5nfGVufDB8fHx8MTc2OTk5NjQ5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "couple smiling"
+    },
+    {
+      "id": "gallery-2",
+      "description": "A couple holding hands while walking on a beach",
+      "imageUrl": "https://images.unsplash.com/photo-1561287495-a3fe1fd28504?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb3VwbGUlMjBoYW5kc3xlbnwwfHx8fDE3Njk5OTcwNjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "couple hands"
+    },
+    {
+      "id": "gallery-3",
+      "description": "A couple enjoying a sunset over mountains",
+      "imageUrl": "https://images.unsplash.com/photo-1664880847082-e7125cbc7ef0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjb3VwbGUlMjBsYW5kc2NhcGV8ZW58MHx8fHwxNzY5OTM5NjIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "couple landscape"
+    },
+    {
+      "id": "gallery-4",
+      "description": "A couple laughing together in a cozy cafe",
+      "imageUrl": "https://images.unsplash.com/photo-1619208110262-90c0438c174d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjb3VwbGUlMjBsYXVnaGluZ3xlbnwwfHx8fDE3Njk5MTU3MDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "couple laughing"
+    }
+  ]
 }
