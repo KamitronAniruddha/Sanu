@@ -9,7 +9,7 @@ import { useTypingEffect } from "@/hooks/use-typing-effect";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import Image from "next/image";
-import { Heart, Music, MusicOff } from "lucide-react";
+import { Heart, Music, VolumeX } from "lucide-react";
 
 const SUBTEXTS = [
   "Think carefully… your WiFi depends on this decision 😌",
@@ -265,7 +265,7 @@ export default function Home() {
       <Celebration on={isYesClicked} />
       
       <button onClick={toggleMusic} className="fixed top-4 right-4 z-40 text-foreground/70 hover:text-foreground">
-        {isMuted ? <MusicOff size={24}/> : <Music size={24}/>}
+        {isMuted ? <VolumeX size={24}/> : <Music size={24}/>}
       </button>
 
       {isYesClicked ? (
