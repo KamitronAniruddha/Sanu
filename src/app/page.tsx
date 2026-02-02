@@ -12,27 +12,27 @@ import Image from "next/image";
 import { Heart, Music, VolumeX } from "lucide-react";
 
 const SUBTEXTS = [
-  "Think carefully… your WiFi depends on this decision 😌",
-  "No pressure, but destiny is watching 👀",
-  "My mother approves. My father is loading… ⏳",
-  "Saying yes will unlock unlimited cuddles.",
-  "I promise to always pretend to listen, even when you're talking about reality TV.",
+  "My love, our future (and our WiFi) hangs in the balance 😌",
+  "No pressure, but our destiny awaits your answer 👀",
+  "My mother already calls you family. My father is just warming up… ⏳",
+  "A 'Yes' unlocks a lifetime of cuddles and adventures.",
+  "I promise to cherish every moment, even your reality TV commentary.",
 ];
 
 const NO_BUTTON_TEXTS = [
-  "Nice try 😏",
-  "Still no?",
-  "This button is under maintenance",
-  "Nope. Not here.",
-  "Try again, maybe?",
-  "Error: Still available",
+  "Is that a 'no'? Or just playing hard to get? 😏",
+  "My heart's still holding out for a 'yes'...",
+  "This button seems to be broken... try the other one.",
+  "Oops, wrong button!",
+  "Are you absolutely sure?",
+  "Error: 'No' is not responding.",
 ];
 
 const SYSTEM_POPUPS = [
-  "System: 'YES' is the only valid response.",
-  "Error 404: 'NO' not found.",
-  "Pro Tip: The 'YES' button gives you confetti.",
-  "Are you sure? My mom makes great biryani.",
+  "System Alert: The only correct path is 'YES'.",
+  "Error 404: 'No' option not found in this universe.",
+  "Pro Tip: The 'YES' button leads to a lifetime of happiness (and confetti).",
+  "Just a reminder: my mom's biryani is part of the deal.",
 ];
 
 const FloatingHearts: FC = () => {
@@ -48,7 +48,7 @@ const FloatingHearts: FC = () => {
         fontSize: `${Math.random() * 1.5 + 0.5}rem`,
       },
     });
-    setHearts(Array.from({ length: 20 }, createHeart));
+    setHearts(Array.from({ length: 30 }, createHeart));
   }, []);
 
   return (
@@ -71,7 +71,7 @@ const Celebration: FC<{ on: boolean }> = ({ on }) => {
   useEffect(() => {
     if (!on) return;
 
-    const colors = ["#FFB6C1", "#E6E6FA", "#ffde7d", "#fcc2d7"];
+    const colors = ["#f472b6", "#ec4899", "#d946ef", "#facc15", "#e879f9"];
     const emojis = ["🎉", "💖", "💍", "✨"];
     
     const createConfetto = () => ({
@@ -115,14 +115,14 @@ const Celebration: FC<{ on: boolean }> = ({ on }) => {
 };
 
 const LoveLetter: FC = () => {
-    const personalMessage = useTypingEffect(`My Dearest Sanu,\n\nIf you are reading this, it means you said yes! Or you're a hacker, in which case, can you also fix my WiFi?\n\nJokes aside, from the moment we met, my world has been a brighter, funnier place. You have this incredible way of making every day an adventure. I love your smile, your laugh, your terrible taste in movies (which I've grown to love), and the way you snort when you laugh too hard.\n\nI can't imagine a life without you in it. So, let's make it official...`);
+    const personalMessage = useTypingEffect(`My Dearest Sanu,\n\nSeeing these words means my heart's greatest wish has come true. You said yes!\n\nFrom the moment you came into my life, everything has been brighter and filled with more laughter. You turn ordinary days into extraordinary adventures. I've fallen in love with your radiant smile, your infectious laugh, and even your questionable taste in movies. Every little thing, like the way you snort when you laugh uncontrollably, has become a cherished part of my world.\n\nI truly cannot imagine a single day without you by my side. Let's start our forever, together.`);
     
     return (
         <div className="w-full max-w-4xl mx-auto p-4 md:p-8 animate-in fade-in duration-1000">
-            <Card className="bg-background/80 backdrop-blur-sm shadow-2xl rounded-2xl overflow-hidden">
+            <Card className="bg-background/80 backdrop-blur-sm shadow-2xl rounded-2xl overflow-hidden border-primary/20">
                 <div className="p-6 md:p-10 text-center">
-                    <h2 className="font-headline text-3xl md:text-5xl text-primary-foreground mb-4">You said Yes! 💍</h2>
-                    <p className="whitespace-pre-wrap font-body text-left text-lg leading-relaxed text-muted-foreground/90 my-8">
+                    <h2 className="font-headline text-3xl md:text-5xl text-primary mb-4">You said Yes! 💍</h2>
+                    <p className="whitespace-pre-wrap font-body text-left text-base md:text-lg leading-relaxed text-muted-foreground my-8">
                         {personalMessage}
                     </p>
                     
@@ -130,7 +130,7 @@ const LoveLetter: FC = () => {
                         <CarouselContent>
                             {PlaceHolderImages.map((image) => (
                                 <CarouselItem key={image.id}>
-                                    <div className="aspect-video relative rounded-lg overflow-hidden border-4 border-white/50 shadow-lg">
+                                    <div className="aspect-video relative rounded-lg overflow-hidden border-4 border-white/20 shadow-lg">
                                         <Image
                                             src={image.imageUrl}
                                             alt={image.description}
@@ -142,11 +142,11 @@ const LoveLetter: FC = () => {
                                 </CarouselItem>
                             ))}
                         </CarouselContent>
-                        <CarouselPrevious className="text-primary-foreground" />
-                        <CarouselNext className="text-primary-foreground" />
+                        <CarouselPrevious className="text-primary-foreground bg-primary/80 hover:bg-primary" />
+                        <CarouselNext className="text-primary-foreground bg-primary/80 hover:bg-primary" />
                     </Carousel>
 
-                    <p className="font-headline text-2xl md:text-4xl text-primary-foreground mt-8 animate-pulse">
+                    <p className="font-headline text-2xl md:text-4xl text-primary mt-8 animate-pulse">
                         From this moment onwards… Sanu + Me = Forever ❤️
                     </p>
                 </div>
@@ -159,7 +159,7 @@ const SystemPopup: FC<{ message: string | null }> = ({ message }) => {
     if (!message) return null;
     return (
         <div className="fixed bottom-4 right-4 z-40 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <Card className="bg-secondary/90 backdrop-blur-sm shadow-lg">
+            <Card className="bg-secondary/90 backdrop-blur-sm shadow-lg border-primary/20">
                 <div className="p-3 text-sm text-secondary-foreground">{message}</div>
             </Card>
         </div>
@@ -182,7 +182,7 @@ export default function Home() {
   useEffect(() => {
     const subtextInterval = setInterval(() => {
       setSubtextIndex((prev) => (prev + 1) % SUBTEXTS.length);
-    }, 3000);
+    }, 4000);
     return () => clearInterval(subtextInterval);
   }, []);
 
@@ -261,6 +261,7 @@ export default function Home() {
 
   return (
     <div className="relative flex items-center justify-center min-h-screen w-full overflow-hidden bg-background font-body text-foreground p-4">
+      <div className="fixed inset-0 bg-gradient-to-br from-background via-background to-secondary/20 -z-10" />
       <FloatingHearts />
       <Celebration on={isYesClicked} />
       
@@ -272,23 +273,23 @@ export default function Home() {
         <LoveLetter />
       ) : (
         <div className="text-center z-10 flex flex-col items-center">
-            <h1 className="font-headline text-5xl md:text-8xl mb-4 animate-[pulse_4s_ease-in-out_infinite]">
-                Sanu <Heart className="inline-block text-red-500 fill-current -mt-4" size={60} /> Will You Marry Me?
+            <h1 className="font-headline text-5xl md:text-7xl lg:text-8xl mb-4 animate-[pulse_4s_ease-in-out_infinite]">
+                Sanu <Heart className="inline-block text-primary fill-current h-10 w-10 md:h-16 md:w-16 -mt-2 md:-mt-4" /> Will You Marry Me?
             </h1>
 
-            <p className="font-body text-lg md:text-2xl text-muted-foreground h-8 transition-opacity duration-500">
+            <p className="font-body text-base md:text-xl text-muted-foreground min-h-[4rem] md:min-h-[2rem] max-w-md transition-opacity duration-500">
                 {SUBTEXTS[subtextIndex]}
             </p>
 
             <div className="mt-12 flex gap-4 md:gap-8 items-center justify-center">
-                <Button onClick={handleYesClick} size="lg" className="px-10 py-6 text-xl animate-tada">
+                <Button onClick={handleYesClick} size="lg" className="px-8 md:px-12 py-4 md:py-6 text-lg md:text-2xl animate-tada">
                     YES 😍
                 </Button>
                 <Button 
                     ref={noButtonRef}
                     variant="destructive" 
                     size="lg" 
-                    className="px-10 py-6 text-xl"
+                    className="px-8 md:px-10 py-4 md:py-6 text-lg md:text-xl"
                     style={noButtonState.style}
                     onMouseEnter={moveNoButton}
                     onTouchStart={moveNoButton}
