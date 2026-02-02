@@ -6,9 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { triggerCelebration } from "./actions";
 import { useTypingEffect } from "@/hooks/use-typing-effect";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import Image from "next/image";
 import { Heart, Music, VolumeX } from "lucide-react";
 
 const SUBTEXTS = [
@@ -126,26 +123,6 @@ const LoveLetter: FC = () => {
                         {personalMessage}
                     </p>
                     
-                    <Carousel className="w-full max-w-xl mx-auto my-10" opts={{loop: true}}>
-                        <CarouselContent>
-                            {PlaceHolderImages.map((image) => (
-                                <CarouselItem key={image.id}>
-                                    <div className="aspect-video relative rounded-lg overflow-hidden border-4 border-white/20 shadow-lg">
-                                        <Image
-                                            src={image.imageUrl}
-                                            alt={image.description}
-                                            fill
-                                            className="object-cover"
-                                            data-ai-hint={image.imageHint}
-                                        />
-                                    </div>
-                                </CarouselItem>
-                            ))}
-                        </CarouselContent>
-                        <CarouselPrevious className="text-primary-foreground bg-primary/80 hover:bg-primary" />
-                        <CarouselNext className="text-primary-foreground bg-primary/80 hover:bg-primary" />
-                    </Carousel>
-
                     <p className="font-headline text-2xl md:text-4xl text-primary mt-8 animate-pulse">
                         From this moment onwards… Sanu + Me = Forever ❤️
                     </p>
